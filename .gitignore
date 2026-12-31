@@ -1,0 +1,39 @@
+@"
+# Virtual environments
+vlhouse/
+.venv/
+venv/
+env/
+
+# Python cache & bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Secrets & environment variables (Azure keys, connection strings)
+.env
+.env.*
+*.pem
+*.key
+secrets.json
+local.settings.json
+
+# Generated / raw local data & lakehouse outputs
+data/
+output/
+*.csv
+*.parquet
+*.delta
+*.json
+!package.json
+!config/*.json
+
+# Logs & OS / Editor files
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+"@ | Out-File -FilePath .gitignore -Encoding utf8
