@@ -8,20 +8,25 @@ import pandas as pd
 from fastavro import parse_schema, writer
 
 AVRO_SCHEMA = parse_schema({
-    "doc": "FMCG POS event schema",
+    "doc": "Global FMCG POS event schema",
     "name": "PosEvent",
     "namespace": "fmcg.events",
     "type": "record",
     "fields": [
+        {"name": "region_code", "type": "string"},
+        {"name": "country_code", "type": "string"},
         {"name": "txn_id", "type": "string"},
+        {"name": "line_no", "type": "int"},
         {"name": "batch_date", "type": "string"},
         {"name": "store_id", "type": "string"},
         {"name": "sku_id", "type": ["null", "string"], "default": None},
         {"name": "units", "type": "double"},
+        {"name": "local_price", "type": "double"},
+        {"name": "currency_code", "type": "string"},
+        {"name": "tax_inclusive_flag", "type": "boolean"},
         {"name": "promo_flag", "type": "int"},
     ],
 })
-
 
 def convert_batch(day_dir: Path, out_dir: Path) -> dict[str, int]:
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -33,11 +38,17 @@ def convert_batch(day_dir: Path, out_dir: Path) -> dict[str, int]:
     avro_path = out_dir / "pos_events.avro"
     records = [
         {
+            "region_code": str(r["region_code"]),
+            "country_code": str(r["country_code"]),
             "txn_id": str(r["txn_id"]),
+            "line_no": int(r["line_no"]),
             "batch_date": str(r["batch_date"]),
             "store_id": str(r["store_id"]),
             "sku_id": None if pd.isna(r["sku_id"]) else str(r["sku_id"]),
             "units": float(r["units"]),
+            "local_price": float(r["local_price"]),
+            "currency_code": str(r["currency_code"]),
+            "tax_inclusive_flag": bool(r["tax_inclusive_flag"]),
             "promo_flag": int(r["promo_flag"]),
         }
         for _, r in pos_df.iterrows()
