@@ -1,4 +1,4 @@
-﻿# End-to-End Azure Project Blueprint: FMCG Retail & Consumer Panel Lakehouse
+﻿# End-to-End Azure Data Engineering: FMCG Retail & Consumer Panel Lakehouse
 To appeal directly to Retail Analysts, Market Scientists, and Business Analysts, build an Automated FMCG Omnichannel Retail & Panel Data Lakehouse.
 
 ### The Business Problem
