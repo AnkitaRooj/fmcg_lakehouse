@@ -14,3 +14,11 @@ Transformation & Quality: Azure Databricks (PySpark & Spark SQL)
 Analytics & BI: Power BI
 
 CI/CD: GitHub Actions
+
+
+### Implementation
+
+#### Phase 1 : Data Ingestion
+1. Notebook reads data from azure blob storage /landing folder where all the raw files are present using parameters & widgets .
+![alt text](image-1.png)
+![alt text](image-2.png)
